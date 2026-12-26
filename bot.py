@@ -354,7 +354,12 @@ def main():
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, receive_text))
 
     print("Магазин запущен!")
-    app.run_polling()
+    app.run_webhook(
+    listen="0.0.0.0",
+    port=int(os.environ.get("PORT", "10000")),
+    url_path="telegram",
+    webhook_url=f"{os.environ['WEBHOOK_URL'].rstrip('/')}/telegram"
+    )
 
 
 if __name__ == "__main__":
